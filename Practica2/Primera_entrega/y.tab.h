@@ -35,8 +35,8 @@
    especially those whose name start with YY_ or yy_.  They are
    private implementation details that can be changed or removed.  */
 
-#ifndef YY_YY_CALC6_TAB_H_INCLUDED
-# define YY_YY_CALC6_TAB_H_INCLUDED
+#ifndef YY_YY_Y_TAB_H_INCLUDED
+# define YY_YY_Y_TAB_H_INCLUDED
 /* Debug traces.  */
 #ifndef YYDEBUG
 # define YYDEBUG 0
@@ -54,26 +54,52 @@ extern int yydebug;
     YYEOF = 0,                     /* "end of file"  */
     YYerror = 256,                 /* error  */
     YYUNDEF = 257,                 /* "invalid token"  */
-    NUMERO = 258,                  /* NUMERO  */
-    VARIABLE = 259,                /* VARIABLE  */
-    SIGNO_UNARIO = 260             /* SIGNO_UNARIO  */
+    NUMBER = 258,                  /* NUMBER  */
+    IDENTIF = 259,                 /* IDENTIF  */
+    INTEGER = 260,                 /* INTEGER  */
+    STRING = 261,                  /* STRING  */
+    MAIN = 262,                    /* MAIN  */
+    WHILE = 263,                   /* WHILE  */
+    PUTS = 264,                    /* PUTS  */
+    PRINTF = 265,                  /* PRINTF  */
+    AND = 266,                     /* AND  */
+    OR = 267,                      /* OR  */
+    NOT = 268,                     /* NOT  */
+    EQ = 269,                      /* EQ  */
+    NEQ = 270,                     /* NEQ  */
+    LE = 271,                      /* LE  */
+    GE = 272,                      /* GE  */
+    MOD = 273,                     /* MOD  */
+    UNARY_SIGN = 274               /* UNARY_SIGN  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
+/* Token kinds.  */
+#define YYEMPTY -2
+#define YYEOF 0
+#define YYerror 256
+#define YYUNDEF 257
+#define NUMBER 258
+#define IDENTIF 259
+#define INTEGER 260
+#define STRING 261
+#define MAIN 262
+#define WHILE 263
+#define PUTS 264
+#define PRINTF 265
+#define AND 266
+#define OR 267
+#define NOT 268
+#define EQ 269
+#define NEQ 270
+#define LE 271
+#define GE 272
+#define MOD 273
+#define UNARY_SIGN 274
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
-union YYSTYPE
-{
-#line 5 "calc6.y"
-                // El tipo de la pila (del AP) tiene caracter dual 
-      int valor ;       //  - valor numerico entero 
-      int indice ;      //  - indice para identificar una variable 
-
-#line 74 "calc6.tab.h"
-
-};
-typedef union YYSTYPE YYSTYPE;
+typedef int YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
 # define YYSTYPE_IS_DECLARED 1
 #endif
@@ -85,4 +111,4 @@ extern YYSTYPE yylval;
 int yyparse (void);
 
 
-#endif /* !YY_YY_CALC6_TAB_H_INCLUDED  */
+#endif /* !YY_YY_Y_TAB_H_INCLUDED  */

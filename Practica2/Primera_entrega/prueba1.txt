@@ -1,0 +1,6 @@
+int a;
+int b = 5;
+main() {
+  a = 1;
+  b = a + 2;
+}
